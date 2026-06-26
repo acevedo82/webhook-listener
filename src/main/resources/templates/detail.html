@@ -13,6 +13,11 @@
         a { color: #5a9fd4; text-decoration: none; }
         a:hover { text-decoration: underline; }
         p { margin: 0.2rem 0; }
+        .key  { color: #e06c75; }
+        .str  { color: #98c379; }
+        .num  { color: #d19a66; }
+        .bool { color: #56b6c2; }
+        .null { color: #c678dd; }
     </style>
 </head>
 <body>
@@ -36,7 +41,19 @@
 </body>
 <script>
   const el = document.getElementById('body');
-  try { el.textContent = JSON.stringify(JSON.parse(el.textContent), null, 2); }
-  catch (e) { /* not JSON — leave raw */ }
+  try {
+    const pretty = JSON.stringify(JSON.parse(el.textContent), null, 2);
+    // HTML-escape first — body is attacker-controlled
+    const esc = pretty.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    el.innerHTML = esc.replace(
+      /("(\\.|[^"\\])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+\-]?\d+)?)/g,
+      m => {
+        let cls = 'num';
+        if (/^"/.test(m))      cls = /:$/.test(m) ? 'key' : 'str';
+        else if (/true|false/.test(m)) cls = 'bool';
+        else if (/null/.test(m))       cls = 'null';
+        return '<span class="' + cls + '">' + m + '</span>';
+      });
+  } catch (e) { /* not JSON — leave raw */ }
 </script>
 </html>
