@@ -8,7 +8,7 @@ stores to in-memory H2, and shows a Thymeleaf UI at `/`.
 
 ```bash
 mvn test                  # runs 2 MockMvc tests, no server needed
-mvn spring-boot:run       # starts HTTP :8080 + HTTPS :8443
+mvn spring-boot:run       # starts HTTP :5080 + HTTPS :5443
 ```
 
 The keystore (`src/main/resources/keystore.p12`) is already committed. If you
@@ -33,7 +33,7 @@ keytool -genkeypair -alias webhook -keyalg RSA -keysize 2048 \
 src/main/java/com/example/webhook/
   WebhookListenerApplication.java   # @SpringBootApplication entry
   WebhookController.java            # all request handling + housekeeping
-  HttpConnectorConfig.java          # adds plain HTTP connector on :8080
+  HttpConnectorConfig.java          # adds plain HTTP connector on :5080
 
 src/main/resources/
   application.properties            # ports, SSL, tunable knobs
@@ -46,8 +46,8 @@ src/main/resources/
 
 | Property | Default | Effect |
 |---|---|---|
-| `server.port` | `8443` | HTTPS port |
-| `http.port` | `8080` | Plain HTTP port |
+| `server.port` | `5443` | HTTPS port |
+| `http.port` | `5080` | Plain HTTP port |
 | `ui.refresh-seconds` | `5` | List page auto-refresh; `0` disables |
 | `housekeeping.keep` | `200` | Max rows retained; trimmed on each insert |
 
@@ -74,9 +74,9 @@ No scheduler. Marked `// ponytail:` in `WebhookController.java`.
 mvn test
 
 # Manual smoke test (app must be running)
-curl -i  -X POST http://localhost:8080/webhook  -d '{"hello":"world"}'
-curl -ik -X POST https://localhost:8443/webhook -H 'X-Test: 1' -d 'payload'
-# then open http://localhost:8080/
+curl -i  -X POST http://localhost:5080/webhook  -d '{"hello":"world"}'
+curl -ik -X POST https://localhost:5443/webhook -H 'X-Test: 1' -d 'payload'
+# then open http://localhost:5080/
 ```
 
 Tests use `WebEnvironment.MOCK` + `server.ssl.enabled=false` — no keystore

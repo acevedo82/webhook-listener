@@ -9,7 +9,7 @@ Useful for local development, debugging, and testing systems that fire webhooks.
 
 - Accepts `POST /webhook` on both plain HTTP and HTTPS simultaneously
 - Stores method, remote IP, query string, all headers, and raw body
-- Browse requests at `http://localhost:8080/` — list auto-refreshes every 5 s
+- Browse requests at `http://localhost:5080/` — list auto-refreshes every 5 s
 - Keeps the last 200 requests; older ones are trimmed automatically
 - Self-signed certificate included (regenerate with one `keytool` command)
 - Zero persistence — data lives in memory and disappears on restart
@@ -31,20 +31,20 @@ That's it. The keystore is already in the repo.
 
 | Endpoint | URL |
 |---|---|
-| Webhook receiver | `http://localhost:8080/webhook` |
-| Webhook receiver (TLS) | `https://localhost:8443/webhook` |
-| Request browser | `http://localhost:8080/` |
+| Webhook receiver | `http://localhost:5080/webhook` |
+| Webhook receiver (TLS) | `https://localhost:5443/webhook` |
+| Request browser | `http://localhost:5080/` |
 
 ## Sending test webhooks
 
 ```bash
 # HTTP
-curl -i -X POST http://localhost:8080/webhook \
+curl -i -X POST http://localhost:5080/webhook \
   -H 'Content-Type: application/json' \
   -d '{"event":"test","payload":42}'
 
 # HTTPS (self-signed, use -k to skip cert verification)
-curl -ik -X POST https://localhost:8443/webhook \
+curl -ik -X POST https://localhost:5443/webhook \
   -H 'X-Source: my-service' \
   -d 'plain text body'
 ```
@@ -56,8 +56,8 @@ Both return `HTTP 200` with an empty body regardless of payload.
 Edit `src/main/resources/application.properties`:
 
 ```properties
-http.port=8080             # plain HTTP port
-server.port=8443           # HTTPS port
+http.port=5080             # plain HTTP port
+server.port=5443           # HTTPS port
 ui.refresh-seconds=5       # list page refresh interval (0 = disable)
 housekeeping.keep=200      # max requests retained in memory
 ```
