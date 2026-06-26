@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Request Detail</title>
+    <style>
+        body { font-family: monospace; margin: 1.5rem; background: #1a1a1a; color: #d4d4d4; }
+        h1 { font-size: 1.2rem; color: #e8e8e8; }
+        .label { font-weight: bold; margin-top: 1.2rem; margin-bottom: 0.2rem; color: #888; }
+        pre { background: #242424; border: 1px solid #3a3a3a; padding: 0.6rem 0.8rem;
+              overflow-x: auto; white-space: pre-wrap; word-break: break-all;
+              margin: 0; min-height: 1.5rem; color: #d4d4d4; }
+        a { color: #5a9fd4; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        p { margin: 0.2rem 0; }
+    </style>
+</head>
+<body>
+    <a href="/">← Back to list</a>
+    <h1 th:text="'Request #' + ${r.ID}">Request</h1>
+
+    <div class="label">Received</div>
+    <p th:text="${r.RECEIVED_AT}"></p>
+
+    <div class="label">Remote Address</div>
+    <p th:text="${r.REMOTE_ADDR}"></p>
+
+    <div class="label">Query String</div>
+    <p th:text="${r.QUERY != null ? r.QUERY : '(none)'}"></p>
+
+    <div class="label">Headers</div>
+    <pre th:text="${r.HEADERS}"></pre>
+
+    <div class="label">Body</div>
+    <pre th:text="${r.BODY != null and !#strings.isEmpty(r.BODY)} ? ${r.BODY} : '(empty)'"></pre>
+</body>
+</html>

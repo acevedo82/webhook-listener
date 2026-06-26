@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Webhook Listener</title>
+    <meta http-equiv="refresh" th:if="${refreshSeconds > 0}" th:content="${refreshSeconds}">
+    <style>
+        body { font-family: monospace; margin: 1.5rem; background: #1a1a1a; color: #d4d4d4; }
+        h1 { font-size: 1.2rem; margin-bottom: 1rem; color: #e8e8e8; }
+        table { border-collapse: collapse; width: 100%; background: #242424; }
+        th, td { border: 1px solid #3a3a3a; padding: 0.4rem 0.7rem; text-align: left; }
+        th { background: #2e2e2e; color: #aaa; }
+        tr:hover td { background: #2a2e3a; }
+        a { color: #5a9fd4; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .empty { color: #666; }
+    </style>
+</head>
+<body>
+    <h1>Webhook Requests</h1>
+    <p class="empty" th:if="${#lists.isEmpty(requests)}">No requests received yet.</p>
+    <table th:unless="${#lists.isEmpty(requests)}">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Received</th>
+                <th>Remote</th>
+                <th>Query</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="r : ${requests}">
+                <td><a th:href="@{/requests/{id}(id=${r.ID})}" th:text="${r.ID}"></a></td>
+                <td th:text="${r.RECEIVED_AT}"></td>
+                <td th:text="${r.REMOTE_ADDR}"></td>
+                <td th:text="${r.QUERY}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
