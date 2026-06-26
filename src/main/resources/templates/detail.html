@@ -32,6 +32,11 @@
     <pre th:text="${r.HEADERS}"></pre>
 
     <div class="label">Body</div>
-    <pre th:text="${r.BODY != null and !#strings.isEmpty(r.BODY)} ? ${r.BODY} : '(empty)'"></pre>
+    <pre id="body" th:text="${r.BODY != null and !#strings.isEmpty(r.BODY)} ? ${r.BODY} : '(empty)'"></pre>
 </body>
+<script>
+  const el = document.getElementById('body');
+  try { el.textContent = JSON.stringify(JSON.parse(el.textContent), null, 2); }
+  catch (e) { /* not JSON — leave raw */ }
+</script>
 </html>
